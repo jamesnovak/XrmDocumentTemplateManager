@@ -27,6 +27,9 @@ namespace Futurez.Xrm.Tools
         private EditTemplateControl _editControl = null;
         private UploadMultipleSummary _uploadSummary = null;
 
+        // Where the last download went, so the picker reopens there instead of at This PC.
+        private string _lastDownloadFolder = null;
+
         public DocTemplateManagerControl()
         {
             InitializeComponent();
@@ -292,16 +295,12 @@ namespace Futurez.Xrm.Tools
         private void PerformDownloadTemplates()
         {
             // choose a folder for the save...
-            var folderDlg = new FolderBrowserDialog()
-            {
-                Description = "Select a destination folder for your download",
-                RootFolder = Environment.SpecialFolder.MyComputer,
-                ShowNewFolderButton = true
-            };
+            var saveFolder = FolderPicker.Pick(this, "Select a destination folder for your download", _lastDownloadFolder);
 
-            if ((folderDlg.ShowDialog() == DialogResult.OK) && (folderDlg.SelectedPath != null))
+            if (saveFolder != null)
             {
-                ExecuteMethod(DownloadDocumentTemplates, folderDlg.SelectedPath);
+                _lastDownloadFolder = saveFolder;
+                ExecuteMethod(DownloadDocumentTemplates, saveFolder);
             }
         }
 

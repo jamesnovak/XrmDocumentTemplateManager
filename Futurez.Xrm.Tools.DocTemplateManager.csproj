@@ -233,6 +233,7 @@
     </Compile>
     <Compile Include="Helper\entity.partial.cs" />
     <Compile Include="Helper\FileUpload.cs" />
+    <Compile Include="Helper\FolderPicker.cs" />
     <Compile Include="Helper\ListViewItemComparer.cs" />
     <Compile Include="Helper\WordHelper.cs" />
     <Compile Include="LocalTemplateUpdaterDialog.cs">
