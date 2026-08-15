@@ -33,7 +33,13 @@ namespace Futurez.Entities
         {
             try
             {
-                if (null != entity && entity.Attributes.Contains(attributeLogicalName))
+                // Guard on the collection being indexed, not on Attributes. An attribute can
+                // be present with no formatted value beside it, and then this indexer throws.
+                // associatedentitytypecode is the one that bites: Dataverse only sends a
+                // formatted value for it when it can resolve the table, so a template whose
+                // table was deleted, or that came from another organization, arrives as
+                // 'none' with nothing formatted and takes the whole load down with it.
+                if (null != entity && entity.FormattedValues.Contains(attributeLogicalName))
                 {
                     return entity.FormattedValues[attributeLogicalName];
                 }
